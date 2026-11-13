@@ -1,0 +1,27 @@
+.booking-feature-root {
+  background-color: #fffdf5;
+  color: #2b1103;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar matching brown & orange theme */
+.booking-feature-root ::-webkit-scrollbar {
+  width: 8px;
+}
+.booking-feature-root ::-webkit-scrollbar-track {
+  background: #fefcf0;
+}
+.booking-feature-root ::-webkit-scrollbar-thumb {
+  background: #ea580c;
+  border-radius: 4px;
+}
+.booking-feature-root ::-webkit-scrollbar-thumb:hover {
+  background: #c2410c;
+}
+
+.glass-card {
+  background: rgba(255, 253, 245, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}

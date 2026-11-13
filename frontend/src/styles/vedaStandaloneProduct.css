@@ -1,0 +1,1494 @@
+/* VEDA AI TRAVEL CONCIERGE — Standalone Product Workspace Styling */
+
+.veda-standalone-root {
+  background-color: var(--bg-sand-light, #FDFBF7);
+  min-height: calc(100vh - 70px);
+  padding-bottom: 3rem;
+}
+
+/* Product Hero Banner */
+.veda-product-hero {
+  background: linear-gradient(135deg, #1A0C0B 0%, #2B1513 60%, #4A1A17 100%);
+  color: #FFFFFF;
+  padding: 2.5rem 0 2rem 0;
+  text-align: center;
+  border-bottom: 3px solid #D4AF37;
+  box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.veda-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #F59E0B;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.85rem;
+}
+
+.veda-badge-divider {
+  color: #D4AF37;
+  opacity: 0.5;
+}
+
+.veda-badge-status {
+  color: #34D399;
+}
+
+.veda-product-title {
+  font-family: var(--font-serif, 'Cinzel', serif);
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #FAF6EE;
+  margin-bottom: 0.4rem;
+}
+
+.veda-product-subtitle {
+  max-width: 720px;
+  margin: 0 auto 1rem auto;
+  font-size: 1rem;
+  color: #D4C7B8;
+  line-height: 1.5;
+}
+
+/* Workspace Grid */
+.veda-workspace-section {
+  margin-top: 1.5rem;
+}
+
+.veda-workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+/* Left Column: Chat Card */
+.veda-chat-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(200, 90, 23, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(42, 30, 23, 0.06);
+  display: flex;
+  flex-direction: column;
+  height: 750px;
+  overflow: hidden;
+}
+
+.veda-chat-header {
+  padding: 1rem 1.25rem;
+  background: #F6F0E6;
+  border-bottom: 1px solid rgba(200, 90, 23, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.veda-chat-header-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.veda-avatar-lg {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #C85A17, #D97706);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(200, 90, 23, 0.25);
+}
+
+.veda-chat-title {
+  font-family: var(--font-serif, 'Cinzel', serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2A1E17;
+}
+
+.veda-chat-status {
+  font-size: 0.76rem;
+  color: #6B5E55;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.veda-online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+}
+
+.veda-btn-ghost {
+  background: transparent;
+  border: 1px solid #CBD5E1;
+  color: #64748B;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.veda-btn-ghost:hover {
+  background: #F1F5F9;
+  color: #1E293B;
+}
+
+/* Suggestion Bar */
+.veda-suggestion-bar {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.75rem 1rem;
+  background: #FAF6EE;
+  border-bottom: 1px solid rgba(200, 90, 23, 0.1);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.veda-suggestion-bar button {
+  background: #FFFFFF;
+  border: 1px solid rgba(200, 90, 23, 0.2);
+  border-radius: 9999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4A1A17;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.veda-suggestion-bar button:hover {
+  background: #C85A17;
+  color: #FFFFFF;
+}
+
+/* Chat Body */
+.veda-standalone-chat-body {
+  flex: 1;
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  background: #FDFBF7;
+}
+
+/* Styled Table in Responses */
+.veda-table-wrapper {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(200, 90, 23, 0.2);
+  box-shadow: 0 4px 12px rgba(42, 30, 23, 0.04);
+}
+
+.veda-styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  text-align: left;
+  background: #FFFFFF;
+}
+
+.veda-styled-table th {
+  background: #F6F0E6;
+  color: #4A1A17;
+  font-weight: 700;
+  font-family: var(--font-sans, 'Outfit', sans-serif);
+  padding: 0.6rem 0.85rem;
+  border-bottom: 2px solid #D4AF37;
+}
+
+.veda-styled-table td {
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid #F1F5F9;
+  color: #2A1E17;
+  line-height: 1.45;
+}
+
+.veda-styled-table tr:last-child td {
+  border-bottom: none;
+}
+
+.veda-styled-table tr:nth-child(even) {
+  background: #FDFBF7;
+}
+
+.veda-divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200, 90, 23, 0.1), rgba(212, 175, 55, 0.4), rgba(200, 90, 23, 0.1));
+  margin: 1rem 0;
+}
+
+/* Smart Replanning Bar */
+.veda-standalone-replan {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  background: #F6F0E6;
+  border-top: 1px solid rgba(200, 90, 23, 0.12);
+  overflow-x: auto;
+}
+
+.veda-replan-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #8C7A6B;
+  white-space: nowrap;
+}
+
+.veda-standalone-replan button {
+  background: #FFFFFF;
+  border: 1px solid rgba(200, 90, 23, 0.2);
+  border-radius: 9999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.74rem;
+  color: #2A1E17;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.veda-standalone-replan button:hover {
+  background: #C85A17;
+  color: #FFFFFF;
+}
+
+/* Standalone Input Box */
+.veda-standalone-input-box {
+  padding: 1rem;
+  background: #FFFFFF;
+  border-top: 1px solid rgba(200, 90, 23, 0.15);
+}
+
+.veda-standalone-form {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  background: #FDFBF7;
+  border: 1.5px solid rgba(200, 90, 23, 0.25);
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+}
+
+.veda-standalone-form:focus-within {
+  border-color: #C85A17;
+  box-shadow: 0 0 0 3px rgba(200, 90, 23, 0.12);
+}
+
+.veda-standalone-textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-sans, 'Outfit', sans-serif);
+  font-size: 0.92rem;
+  color: #2A1E17;
+  resize: none;
+  max-height: 120px;
+}
+
+.veda-standalone-send-btn {
+  background: linear-gradient(135deg, #C85A17, #D97706);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.veda-standalone-send-btn:disabled {
+  background: #CBD5E1;
+  cursor: not-allowed;
+}
+
+/* Sidebar Cards */
+.veda-studio-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.veda-sidebar-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(200, 90, 23, 0.18);
+  border-radius: 14px;
+  padding: 1.15rem;
+  box-shadow: 0 4px 18px rgba(42, 30, 23, 0.05);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.veda-sidebar-card:hover {
+  box-shadow: 0 6px 22px rgba(42, 30, 23, 0.08);
+  border-color: rgba(200, 90, 23, 0.28);
+}
+
+.veda-card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.veda-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans, 'Outfit', sans-serif);
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #3D1C17;
+  letter-spacing: -0.01em;
+}
+
+.veda-weather-badge {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #B45309;
+  background: #FEF3C7;
+  border: 1px solid #FCD34D;
+  padding: 0.15rem 0.45rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.veda-card-desc {
+  font-size: 0.78rem;
+  color: #6B5E55;
+  margin-bottom: 0.85rem;
+  line-height: 1.4;
+}
+
+.veda-studio-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.veda-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  position: relative;
+}
+
+.veda-field-group label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #524239;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.veda-input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.veda-input-icon-wrap input {
+  width: 100%;
+  padding: 0.52rem 2.2rem 0.52rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid rgba(200, 90, 23, 0.22);
+  border-radius: 8px;
+  background: #FAF7F2;
+  color: #2A1E17;
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.veda-input-icon-wrap input:focus {
+  background: #FFFFFF;
+  border-color: #C85A17;
+  box-shadow: 0 0 0 3px rgba(200, 90, 23, 0.12);
+}
+
+.veda-input-search-icon {
+  position: absolute;
+  right: 0.75rem;
+  color: #C85A17;
+  pointer-events: none;
+}
+
+.veda-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.veda-dest-count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #C85A17;
+  background: rgba(200, 90, 23, 0.08);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.veda-input-clear-btn {
+  position: absolute;
+  right: 0.55rem;
+  background: #E2E8F0;
+  color: #475569;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.veda-input-clear-btn:hover {
+  background: #C85A17;
+  color: #FFFFFF;
+}
+
+/* Autocomplete Suggestions Dropdown */
+.veda-suggestions-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  background: #FFFFFF;
+  border: 1.5px solid #D4AF37;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(42, 30, 23, 0.18);
+  margin-top: 6px;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Category Filter Bar inside Dropdown */
+.veda-sug-filter-bar {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.5rem 0.6rem;
+  background: #FAF6EE;
+  border-bottom: 1px solid rgba(200, 90, 23, 0.12);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.veda-sug-tab {
+  background: #FFFFFF;
+  border: 1px solid rgba(200, 90, 23, 0.2);
+  border-radius: 9999px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6B5E55;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.veda-sug-tab.active,
+.veda-sug-tab:hover {
+  background: #C85A17;
+  color: #FFFFFF;
+  border-color: #C85A17;
+}
+
+.veda-sug-list-container {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.veda-suggestion-item {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid #F1F5F9;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.veda-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.veda-suggestion-item:hover {
+  background: #FAF6EE;
+  padding-left: 1rem;
+}
+
+.veda-sug-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.veda-sug-title {
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: #2A1E17;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.veda-sug-pin-icon {
+  color: #C85A17;
+  flex-shrink: 0;
+}
+
+.veda-sug-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.veda-sug-region {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #475569;
+  background: #F1F5F9;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.veda-sug-cat {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #B45309;
+  background: #FEF3C7;
+  border: 1px solid #FCD34D;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.veda-sug-highlight {
+  font-size: 0.72rem;
+  color: #6B5E55;
+  margin-top: 0.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.veda-sug-empty {
+  padding: 0.85rem;
+  font-size: 0.78rem;
+  color: #64748B;
+  text-align: center;
+}
+
+.veda-custom-search-item {
+  background: #FFFBEB;
+  border-top: 1.5px solid #FCD34D;
+}
+
+.veda-custom-search-item:hover {
+  background: #FEF3C7;
+}
+
+.veda-field-group input[type="date"],
+.veda-field-group input[type="text"],
+.veda-field-group select {
+  width: 100%;
+  padding: 0.52rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid rgba(200, 90, 23, 0.22);
+  border-radius: 8px;
+  background: #FAF7F2;
+  color: #2A1E17;
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.veda-field-group input[type="date"]:focus,
+.veda-field-group input[type="text"]:focus,
+.veda-field-group select:focus {
+  background: #FFFFFF;
+  border-color: #C85A17;
+  box-shadow: 0 0 0 3px rgba(200, 90, 23, 0.12);
+}
+
+.veda-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.veda-studio-btn {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #C85A17 0%, #D97706 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  box-shadow: 0 4px 12px rgba(200, 90, 23, 0.25);
+  transition: all 0.2s ease;
+}
+
+.veda-studio-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(200, 90, 23, 0.35);
+  background: linear-gradient(135deg, #B54F12 0%, #C56B03 100%);
+}
+
+/* Weather Widget Sidebar Styling */
+.veda-weather-card-sidebar {
+  background: #FFFFFF;
+}
+
+.veda-weather-search {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.veda-weather-search input {
+  flex: 1;
+  padding: 0.48rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid rgba(200, 90, 23, 0.22);
+  border-radius: 8px;
+  background: #FAF7F2;
+  color: #2A1E17;
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.veda-weather-search input:focus {
+  background: #FFFFFF;
+  border-color: #D97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+
+.veda-weather-search button {
+  background: linear-gradient(135deg, #D97706, #C85A17);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.48rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.veda-weather-search button:hover {
+  opacity: 0.92;
+}
+
+.veda-weather-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Current Day Weather Hero Box */
+.veda-weather-hero {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+  border: 1.5px solid #FDE68A;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.veda-weather-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.veda-weather-hero-temp-block {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.veda-weather-hero-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.veda-weather-hero-temp {
+  font-family: var(--font-sans, 'Outfit', sans-serif);
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #92400E;
+  letter-spacing: -0.02em;
+}
+
+.veda-weather-hero-loc {
+  text-align: right;
+}
+
+.veda-weather-city-name {
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #451A03;
+}
+
+.veda-weather-condition-text {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #B45309;
+  margin-top: 0.1rem;
+}
+
+.veda-weather-hero-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(180, 83, 9, 0.25);
+  font-size: 0.73rem;
+  color: #78350F;
+}
+
+.veda-weather-hero-stats strong {
+  color: #451A03;
+}
+
+/* 5-Day Forecast Grid */
+.veda-forecast-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.veda-forecast-header {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #8C7A6B;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.veda-forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.35rem;
+}
+
+.veda-forecast-day-card {
+  background: #FAF7F2;
+  border: 1px solid rgba(200, 90, 23, 0.15);
+  border-radius: 8px;
+  padding: 0.45rem 0.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  transition: all 0.15s ease;
+}
+
+.veda-forecast-day-card.active-day {
+  background: #FEF3C7;
+  border-color: #FCD34D;
+}
+
+.veda-forecast-day-card:hover {
+  transform: translateY(-1px);
+  border-color: #C85A17;
+  background: #FFFFFF;
+}
+
+.veda-fc-day {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #4A1A17;
+}
+
+.veda-fc-icon {
+  font-size: 1.15rem;
+  line-height: 1.1;
+  margin: 0.1rem 0;
+}
+
+.veda-fc-temps {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.veda-fc-max {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #92400E;
+}
+
+.veda-fc-min {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #78350F;
+  opacity: 0.8;
+}
+
+.veda-fc-rain {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #2563EB;
+  margin-top: 0.1rem;
+}
+
+/* Knowledge Explorer */
+.veda-knowledge-box input {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.8rem;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+}
+
+.veda-knowledge-results {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+}
+
+.veda-k-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.veda-k-tag {
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #1E293B;
+}
+
+.veda-k-tag:hover {
+  background: #C85A17;
+  color: #FFFFFF;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .veda-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+  .veda-chat-card {
+    height: 600px;
+  }
+}
+
+/* Aesthetic Markdown Typography */
+.veda-md-h1, .veda-md-h2, .veda-md-h3 {
+  font-family: 'Outfit', -apple-system, sans-serif;
+  color: #2A1E17;
+  margin-top: 0.85rem;
+  margin-bottom: 0.4rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.veda-md-h1 { font-size: 1.15rem; border-bottom: 2px solid rgba(200, 90, 23, 0.2); padding-bottom: 0.2rem; }
+.veda-md-h2 { font-size: 1.05rem; color: #C85A17; }
+.veda-md-h3 { font-size: 0.95rem; color: #78350F; }
+
+.veda-md-bold {
+  font-weight: 800;
+  color: #1E293B;
+}
+
+.veda-md-italic {
+  font-style: italic;
+  color: #475569;
+}
+
+.veda-md-quote {
+  border-left: 4px solid #C85A17;
+  background: #FFFBEB;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0 8px 8px 0;
+  margin: 0.6rem 0;
+  font-size: 0.84rem;
+  color: #78350F;
+  font-weight: 600;
+}
+
+.veda-md-link {
+  color: #C85A17;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(200, 90, 23, 0.35);
+  text-underline-offset: 2px;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.veda-md-link:hover {
+  color: #B45309;
+  text-decoration-color: #B45309;
+}
+
+.veda-md-ul {
+  margin: 0.4rem 0 0.6rem 1.2rem;
+  padding: 0;
+  list-style-type: disc;
+}
+
+.veda-md-li {
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.veda-table-wrap {
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.veda-md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.veda-th {
+  background: #FAF6EE;
+  color: #78350F;
+  font-weight: 800;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 2px solid #FCD34D;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.veda-td {
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid #F1F5F9;
+  color: #334155;
+}
+
+.veda-md-table tr:nth-child(even) .veda-td {
+  background: #FAFAFA;
+}
+
+.veda-md-p-gap {
+  height: 0.5rem;
+}
+
+.veda-image-gallery-box {
+  background: #FFFFFF;
+  border: 1px solid rgba(200, 90, 23, 0.2);
+  border-radius: 12px;
+  padding: 0.6rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 4px 14px rgba(42, 30, 23, 0.06);
+}
+
+.veda-gallery-header {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #C85A17;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.45rem;
+}
+
+.veda-gallery-grid {
+  display: grid;
+  gap: 0.4rem;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.veda-grid-1 { grid-template-columns: 1fr; }
+.veda-grid-2 { grid-template-columns: 1fr 1fr; }
+.veda-grid-3 { grid-template-columns: 2fr 1fr 1fr; }
+
+.veda-gallery-item {
+  position: relative;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #1E293B;
+}
+
+.veda-grid-3 .veda-gallery-item:first-child { height: 140px; }
+.veda-grid-3 .veda-gallery-item:not(:first-child) { height: 140px; }
+
+.veda-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.veda-gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.veda-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.1) 60%);
+  opacity: 0.9;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.45rem 0.6rem;
+  transition: opacity 0.2s ease;
+}
+
+.veda-gallery-item:hover .veda-gallery-overlay { opacity: 1; }
+
+.veda-img-title {
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.veda-img-source {
+  color: #FCD34D;
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.veda-zoom-icon {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  color: #FFFFFF;
+  background: rgba(0,0,0,0.4);
+  padding: 2px;
+  border-radius: 4px;
+}
+
+.veda-wiki-banner {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 3.5px solid #2563EB;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.78rem;
+}
+
+.veda-wiki-title {
+  color: #1E293B;
+  font-size: 0.78rem;
+  margin-bottom: 0.2rem;
+}
+
+.veda-wiki-extract {
+  color: #64748B;
+  font-size: 0.74rem;
+  margin: 0.2rem 0 0.35rem 0;
+  line-height: 1.4;
+}
+
+.veda-wiki-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #2563EB;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-decoration: underline;
+}
+
+.veda-img-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.2s ease;
+}
+
+.veda-img-modal-card {
+  position: relative;
+  background: #0F172A;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  max-width: 850px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+
+.veda-modal-close-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(0,0,0,0.6);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.15s ease;
+}
+
+.veda-modal-close-btn:hover { background: #C85A17; }
+
+.veda-modal-full-img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: #020617;
+  display: block;
+}
+
+.veda-modal-caption {
+  padding: 0.85rem 1.1rem;
+  background: #0F172A;
+  color: #F8FAFC;
+}
+
+.veda-modal-caption h4 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin: 0 0 0.2rem 0;
+  color: #FFFFFF;
+}
+
+.veda-modal-caption p {
+  font-size: 0.75rem;
+  color: #94A3B8;
+  margin: 0 0 0.4rem 0;
+}
+
+.veda-modal-wiki-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #FCD34D;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.veda-msg-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  width: 100%;
+  animation: fadeIn 0.25s ease;
+}
+
+.veda-msg-user {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+  justify-content: flex-start;
+  margin-left: auto;
+  max-width: 82%;
+}
+
+.veda-msg-user .veda-avatar {
+  background: linear-gradient(135deg, #D97706, #B45309);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+  border: 2px solid #FCD34D;
+}
+
+.veda-msg-user .veda-msg-bubble {
+  background: linear-gradient(135deg, #C85A17 0%, #D97706 100%);
+  color: #FFFFFF;
+  border-radius: 20px 20px 4px 20px;
+  padding: 0.85rem 1.15rem;
+  box-shadow: 0 6px 20px rgba(200, 90, 23, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.veda-msg-user .veda-msg-meta {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+}
+
+.veda-msg-user .veda-msg-author {
+  color: #FFFFFF;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.veda-msg-user .veda-msg-time {
+  color: #FDE68A;
+  font-weight: 600;
+}
+
+.veda-msg-user .veda-msg-content {
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.veda-msg-bot {
+  flex-direction: row;
+  align-self: flex-start;
+  justify-content: flex-start;
+  margin-right: auto;
+  max-width: 88%;
+}
+
+.veda-msg-bot .veda-avatar {
+  background: linear-gradient(135deg, #C85A17, #9A3412);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(200, 90, 23, 0.28);
+  border: 2px solid #FDBA74;
+}
+
+.veda-msg-bot .veda-msg-bubble {
+  background: #FFFFFF;
+  color: #2A1E17;
+  border: 1.5px solid rgba(200, 90, 23, 0.18);
+  border-radius: 20px 20px 20px 4px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 8px 24px rgba(42, 30, 23, 0.08);
+}
+
+.veda-msg-bot .veda-msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.74rem;
+  border-bottom: 1px solid rgba(200, 90, 23, 0.08);
+  padding-bottom: 0.3rem;
+}
+
+.veda-msg-bot .veda-msg-author {
+  color: #C85A17;
+  font-weight: 800;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.veda-msg-bot .veda-msg-time {
+  color: #94A3B8;
+  font-size: 0.7rem;
+}
+
+.veda-msg-bot .veda-msg-content {
+  color: #2A1E17;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.veda-msg-actions {
+  margin-top: 0.65rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.veda-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #FAF6EE;
+  border: 1px solid rgba(200, 90, 23, 0.22);
+  border-radius: 9999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #C85A17;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.veda-action-link:hover {
+  background: #C85A17;
+  color: #FFFFFF;
+  border-color: #C85A17;
+  box-shadow: 0 3px 10px rgba(200, 90, 23, 0.2);
+}
+
+.veda-hdr-icon {
+  margin-right: 0.35rem;
+  display: inline-block;
+}
+
+.veda-quote-icon {
+  font-size: 1rem;
+  margin-right: 0.4rem;
+}
+
+.veda-interrupted-banner {
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  border-left: 4px solid #D97706;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.veda-interrupted-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #92400E;
+}
+
+.veda-interrupted-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.veda-btn-continue {
+  background: linear-gradient(135deg, #C85A17, #D97706);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  box-shadow: 0 3px 8px rgba(200, 90, 23, 0.2);
+  transition: all 0.15s ease;
+}
+
+.veda-btn-continue:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(200, 90, 23, 0.3);
+}
+
+.veda-btn-retry {
+  background: #FFFFFF;
+  color: #78350F;
+  border: 1px solid #FCD34D;
+  border-radius: 9999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.15s ease;
+}
+
+.veda-btn-retry:hover {
+  background: #FEF3C7;
+  color: #451A03;
+}
+
+.veda-error-banner {
+  background: #FEF2F2;
+  border: 1.5px solid #FCA5A5;
+  border-left: 4px solid #EF4444;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.veda-error-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #991B1B;
+}
+
+.veda-error-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.veda-msg-bubble {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.veda-msg-content {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}

@@ -1,0 +1,871 @@
+/* ==========================================================================
+   YATREE AR — Mobile-First Premium Indian Cultural Heritage Styling
+   ========================================================================== */
+
+:root {
+  --color-gold: #D4AF37;
+  --color-gold-bright: #F3E5AB;
+  --color-terracotta: #C85A17;
+  --color-sandstone: #C88E4B;
+  --color-bg-dark: #12100E;
+  --color-card-dark: #1C1815;
+  --color-surface-glass: rgba(26, 22, 20, 0.82);
+  --color-text-main: #F6F3EE;
+  --color-text-muted: #B8AF9E;
+  
+  --font-serif: 'Cinzel', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  
+  --shadow-glow: 0 0 20px rgba(212, 175, 55, 0.25);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.monument-scanner-root, .app-root-ar {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+}
+
+/* ==========================================================================
+   1. START LANDING SCREEN (Responsive & Mobile-First)
+   ========================================================================== */
+
+.start-screen {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)) 16px;
+  background: radial-gradient(circle at center, #261F1A 0%, #12100E 100%);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.start-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.start-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 auto;
+  padding: 16px 0 32px 0;
+}
+
+/* Brand status pill */
+.brand-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-gold-bright);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9CA3AF;
+  transition: background 0.3s ease;
+}
+
+.status-dot.active {
+  background: #4ADE80;
+  box-shadow: 0 0 8px #4ADE80;
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.brand-tag {
+  display: inline-block;
+  font-size: clamp(0.65rem, 2.5vw, 0.75rem);
+  letter-spacing: 2px;
+  color: var(--color-gold);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, #FFF 0%, var(--color-gold-bright) 50%, var(--color-sandstone) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  font-size: clamp(0.8rem, 3vw, 0.9rem);
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* Monument Card */
+.monument-card {
+  background: var(--color-card-dark);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 35vh, 280px);
+  overflow: hidden;
+}
+
+.card-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.88) contrast(1.08);
+  transition: transform 0.6s ease;
+}
+
+.monument-card:hover .card-hero-img {
+  transform: scale(1.04);
+}
+
+.card-image-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28, 24, 21, 0.95) 0%, transparent 60%);
+}
+
+.card-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(18, 16, 14, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold-bright);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.monument-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+  color: #FFF;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.monument-subheading {
+  font-size: 0.8rem;
+  color: var(--color-gold);
+  margin-top: -2px;
+}
+
+.spec-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.spec-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.monument-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #D1C9BE;
+}
+
+/* Action Buttons Grid */
+.card-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 16px 16px 16px;
+}
+
+.btn-primary-hero {
+  grid-column: 1 / -1;
+  min-height: 48px;
+  background: linear-gradient(135deg, var(--color-terracotta) 0%, var(--color-sandstone) 100%);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  color: #FFF;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(200, 90, 23, 0.45);
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.btn-primary-hero:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(200, 90, 23, 0.6);
+}
+
+.btn-primary-hero:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary-hero {
+  min-height: 42px;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: var(--radius-md);
+  color: var(--color-gold-bright);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary-hero:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--color-gold);
+}
+
+.btn-secondary-hero:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   MONUMENT SELECTOR CAROUSEL
+   ========================================================================== */
+
+.monument-selector-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.selector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.selector-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.selector-arrow-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow-nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--color-gold-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.arrow-nav-btn:hover {
+  background: var(--color-gold);
+  color: #000;
+  border-color: var(--color-gold);
+}
+
+.arrow-nav-btn:active {
+  transform: scale(0.92);
+}
+
+/* Search Bar */
+.selector-search-bar {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-gold);
+  pointer-events: none;
+}
+
+.selector-search-input {
+  width: 100%;
+  background: rgba(18, 16, 14, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 20px;
+  padding: 8px 36px 8px 34px;
+  color: #FFF;
+  font-size: 0.78rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.selector-search-input:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.search-clear-btn:hover {
+  color: #FFF;
+}
+
+.search-empty-state {
+  padding: 16px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  background: rgba(18, 16, 14, 0.5);
+  border: 1px dashed rgba(212, 175, 55, 0.3);
+  border-radius: var(--radius-md);
+}
+
+.cards-slider-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.floating-arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(18, 16, 14, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  transition: all 0.2s ease;
+}
+
+.floating-arrow-btn.left {
+  left: -8px;
+}
+
+.floating-arrow-btn.right {
+  right: -8px;
+}
+
+.floating-arrow-btn:hover {
+  background: var(--color-gold);
+  color: #000;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.monument-cards-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 8px 6px 8px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.monument-cards-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.monument-thumb-card {
+  flex: 0 0 140px;
+  scroll-snap-align: start;
+  background: var(--color-card-dark);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25 ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.monument-thumb-card:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+  transform: translateY(-2px);
+}
+
+.monument-thumb-card.active {
+  border: 2px solid var(--color-gold);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+}
+
+.thumb-image-container {
+  position: relative;
+  width: 100%;
+  height: 84px;
+  overflow: hidden;
+}
+
+.thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28, 24, 21, 0.9) 0%, transparent 60%);
+}
+
+.thumb-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  backdrop-filter: blur(4px);
+}
+
+.badge-ar {
+  background: rgba(34, 197, 94, 0.85);
+  color: #FFF;
+}
+
+.badge-preview {
+  background: rgba(18, 16, 14, 0.85);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold-bright);
+}
+
+.active-checkmark {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb-info {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.thumb-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #FFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thumb-sub {
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   2. AR EXPERIENTIAL VIEWPORT & OVERLAY
+   ========================================================================== */
+
+.ar-experience-screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.ar-viewport-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.ar-controls-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)) 16px;
+}
+
+.ar-controls-overlay * {
+  pointer-events: auto;
+}
+
+.ar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--color-text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ar-brand-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+.brand-logo-text {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--color-gold);
+  font-size: clamp(0.85rem, 3vw, 0.95rem);
+}
+
+.brand-sub {
+  font-size: 0.58rem;
+  letter-spacing: 1px;
+  color: var(--color-text-muted);
+}
+
+.ar-scan-reticle {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+  width: 90%;
+  max-width: 280px;
+}
+
+.reticle-box {
+  position: relative;
+  width: min(220px, 60vw);
+  height: min(220px, 60vw);
+}
+
+.corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--color-gold);
+  border-style: solid;
+  border-width: 0;
+}
+
+.top-left { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
+.top-right { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; }
+.bottom-left { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; }
+.bottom-right { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+
+.scan-line {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  animation: scan-sweep 2.5s ease-in-out infinite;
+}
+
+@keyframes scan-sweep {
+  0% { top: 10px; opacity: 0.2; }
+  50% { top: calc(100% - 10px); opacity: 1; }
+  100% { top: 10px; opacity: 0.2; }
+}
+
+.reticle-instruction {
+  background: rgba(18, 16, 14, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.78rem;
+  color: var(--color-text-main);
+  text-align: center;
+}
+
+/* ==========================================================================
+   3. MODALS & RESULTS (Mobile-First & Touch-Optimized)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.monument-modal-content {
+  width: 100%;
+  max-width: 440px;
+  max-height: 88dvh;
+  background: var(--color-card-dark);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.modal-header {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gold-tag {
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.modal-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   4. LOADING & ERROR CARDS
+   ========================================================================== */
+
+.loading-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(18, 16, 14, 0.94);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.error-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--color-card-dark);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.error-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 4vw, 1.4rem);
+  color: #FFF;
+}
+
+.error-description {
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE BREAKPOINTS (360px up to Desktop)
+   ========================================================================== */
+
+@media (max-width: 380px) {
+  .start-content { gap: 12px; }
+  .card-body { padding: 12px; gap: 10px; }
+  .monument-heading { font-size: 1.2rem; }
+  .btn-start-ar { min-height: 44px; font-size: 0.85rem; }
+  .reticle-box { width: 180px; height: 180px; }
+}
+
+@media (min-width: 768px) {
+  .start-content { max-width: 560px; gap: 24px; }
+  .monument-card { display: flex; flex-direction: column; }
+  .card-image-wrapper { height: 240px; }
+  .card-body { padding: 24px; gap: 16px; }
+  .monument-heading { font-size: 1.7rem; }
+}
+
+@media (min-width: 1024px) {
+  .start-content { max-width: 640px; }
+}
+
+
+/* YATREE mobile reliability overrides */
+html, body, #root { width: 100%; height: 100%; margin: 0; padding: 0; }
+body { overflow-x: hidden; }
+button, select, input { -webkit-tap-highlight-color: transparent; }
+.start-screen { min-height: 100dvh; min-height: 100svh; height: 100dvh; padding: max(12px, env(safe-area-inset-top)) 12px max(24px, env(safe-area-inset-bottom)); box-sizing: border-box; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; }
+.start-content { width: min(100%, 480px); margin: 0 auto; padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: 24px; display: flex; flex-direction: column; gap: 10px; }
+.monument-card { width: 100%; box-sizing: border-box; }
+.card-image-wrapper { height: clamp(120px, 20svh, 170px); }
+.spec-row { max-height: 86px; overflow: auto; }
+.ar-experience-screen { width: 100%; height: 100dvh; height: 100svh; overflow: hidden; }
+.error-card { box-sizing: border-box; max-height: calc(100dvh - 32px); overflow-y: auto; }
+.modal-backdrop { min-height: 100dvh; box-sizing: border-box; }
+@media (max-width: 480px) {
+  .start-content { padding-top: 0; gap: 10px; }
+  .brand-title { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+  .brand-tagline { font-size: .76rem; line-height: 1.35; }
+  .card-body { padding: 12px; gap: 6px; }
+  .btn-start-ar { min-height: 44px; }
+  .ar-controls-overlay { padding-left: 12px; padding-right: 12px; }
+  .ar-brand-badge { max-width: 52vw; padding: 4px 10px; }
+  .brand-logo-text { font-size: .8rem; }
+  .brand-sub { font-size: .5rem; }
+}
